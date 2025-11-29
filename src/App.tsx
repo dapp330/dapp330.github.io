@@ -53,15 +53,16 @@ function App() {
       {/* Hero Section */}
       <section
         id="home"
-        className="min-h-screen flex items-center pt-20 px-6"
-        style={{
-          background: 'linear-gradient(to bottom, #0A0A0A, #203A43)',
-        }}
+        className="min-h-screen flex items-center pt-20 px-6 hero-background relative"
       >
-        <div className="max-w-7xl mx-auto w-full">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left side */}
-            <div className="animate-on-scroll">
+        <div className="hero-shapes">
+          <div className="hero-shape"></div>
+          <div className="hero-shape"></div>
+          <div className="hero-shape"></div>
+        </div>
+        <div className="max-w-7xl mx-auto w-full hero-content">
+          <div className="flex justify-center">
+            <div className="max-w-3xl text-center animate-on-scroll">
               <div className="text-gold text-sm font-semibold uppercase tracking-wider mb-4">
                 Premium Engineering Partner
               </div>
@@ -75,7 +76,7 @@ function App() {
                 reliable backends, data platforms, and AI systems , without
                 compromising on quality or uptime.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => scrollToSection('contact')}
                   className="px-8 py-3 bg-gold hover:bg-gold-hover text-bg-primary font-semibold rounded-lg transition-colors shadow-lg"
@@ -88,55 +89,6 @@ function App() {
                 >
                   View our portfolio →
                 </button>
-              </div>
-            </div>
-
-            {/* Right side - Dashboard card */}
-            <div className="animate-on-scroll" style={{ animationDelay: '0.1s' }}>
-              <div className="bg-bg-secondary border border-border rounded-lg p-8 shadow-2xl">
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-text-primary font-semibold">
-                      System Health
-                    </h3>
-                    <div className="flex gap-2">
-                      <div className="w-2 h-2 bg-gold rounded-full"></div>
-                      <div className="w-2 h-2 bg-gold rounded-full"></div>
-                      <div className="w-2 h-2 bg-gold rounded-full"></div>
-                    </div>
-                  </div>
-                  {/* Fake graph */}
-                  <div className="h-32 bg-bg-primary rounded mb-4 flex items-end gap-1 p-2">
-                    {[65, 80, 45, 90, 70, 85, 95, 75, 60, 88].map(
-                      (height, i) => (
-                        <div
-                          key={i}
-                          className="flex-1 bg-gold rounded-t"
-                          style={{ height: `${height}%` }}
-                        ></div>
-                      )
-                    )}
-                  </div>
-                </div>
-                {/* Stats rows */}
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-text-muted text-sm">Uptime</span>
-                    <span className="text-gold font-semibold">99.97%</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-text-muted text-sm">Response Time</span>
-                    <span className="text-gold font-semibold">12ms</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-text-muted text-sm">Active Users</span>
-                    <span className="text-gold font-semibold">2.4M</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-text-muted text-sm">Throughput</span>
-                    <span className="text-gold font-semibold">45k req/s</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -159,7 +111,8 @@ function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="flex justify-center">
+            <div className="grid md:grid-cols-3 gap-8 w-full max-w-5xl">
             <ServiceCard
               title="Scalable Backend Architecture"
               description="We design APIs and services that stay fast and reliable as your traffic grows , from your first thousand users to millions."
@@ -187,6 +140,7 @@ function App() {
                 'Experimentation and A/B testing',
               ]}
             />
+            </div>
           </div>
         </div>
       </section>
@@ -317,16 +271,7 @@ function App() {
 
             <ContactForm />
 
-            <p className="text-text-muted text-sm mt-6">
-              Prefer email? Reach us at{' '}
-              <a
-                href="mailto:hello@goldentech.dev"
-                className="text-gold hover:text-gold-hover underline"
-              >
-                hello@goldentech.dev
-              </a>
-            </p>
-          </div>
+         </div>
         </div>
       </section>
 
