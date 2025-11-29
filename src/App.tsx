@@ -167,7 +167,7 @@ function App() {
               description="A comprehensive travel platform that streamlines tour bookings with automated WhatsApp notifications, integrated voucher purchases via Xendit payment gateway, and a full admin dashboard for managing vouchers and tracking customer transactions."
               keyPoints={[
                 'Automated WhatsApp booking confirmations',
-                'Xendit payment integration for voucher purchases',
+                'Payment integration for voucher purchases',
                 'Email delivery of vouchers to customers',
                 'Admin CRUD for vouchers and purchase history',
                 'Voucher validation and redemption tracking',
@@ -194,7 +194,6 @@ function App() {
                 'Managing inventory across 20 branches with seamless restocking and order management',
                 'Real-time inventory tracking processing 1,224 total transactions',
                 'Revenue and profit analytics tracking 54,824 items sold',
-                'Processing an average of 6 transactions per month per branch',
               ]}
               imageUrl="/eplussale.png"
             />
