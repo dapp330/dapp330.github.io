@@ -1,39 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #0A0A0A;
-  --color-bg-secondary: #1C1C1E;
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-accent: #FFD700;
+  --color-accent-hover: #E6B800;
   --color-gold: #FFD700;
   --color-gold-hover: #E6B800;
-  --color-text-primary: #E5E5E5;
-  --color-text-muted: #B0B0B0;
-  --color-border: #2A2A2A;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #a0a0a0;
+  --color-border: #1a1a24;
 }
 
 body {
   @apply m-0 bg-bg-primary text-text-primary;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  font-family: 'Source Serif Pro', Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-/* Scroll animations */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+code, pre, .mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
 }
 
-.animate-on-scroll.animated {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Magnetic button effect - ensure proper transform origin */
+.magnetic-button {
+  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.magnetic-button:hover::before {
+  width: 300px;
+  height: 300px;
 }
 
 /* Scroll offset for fixed header */
@@ -41,10 +66,10 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
-/* Custom animated background */
+/* Custom animated background - Editorial style */
 .hero-background {
   position: relative;
-  background: #0A0A0A;
+  background: #0a0a0f;
   overflow: hidden;
 }
 
@@ -56,17 +81,11 @@ section[id] {
   right: 0;
   bottom: 0;
   background: 
-    /* Organic blob shapes with irregular edges */
-    radial-gradient(ellipse 800px 600px at 15% 30%, rgba(255, 215, 0, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 600px 800px at 85% 70%, rgba(20, 35, 45, 0.6) 0%, transparent 55%),
-    radial-gradient(ellipse 500px 400px at 50% 10%, rgba(255, 215, 0, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse 400px 600px at 70% 90%, rgba(15, 25, 35, 0.5) 0%, transparent 60%),
-    /* Base gradient with irregular stops */
-    radial-gradient(ellipse at top left, #0F1419 0%, transparent 40%),
-    radial-gradient(ellipse at bottom right, #1A1F2E 0%, transparent 40%),
-    #0A0A0A;
-  filter: blur(60px);
-  animation: organicPulse 25s ease-in-out infinite;
+    radial-gradient(ellipse 1200px 800px at 20% 40%, rgba(255, 215, 0, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 1000px 600px at 80% 60%, rgba(255, 215, 0, 0.05) 0%, transparent 65%),
+    #0a0a0f;
+  filter: blur(80px);
+  animation: ambientShift 20s ease-in-out infinite;
   z-index: 0;
 }
 
@@ -77,137 +96,84 @@ section[id] {
   left: 0;
   right: 0;
   bottom: 0;
-  /* Film grain texture */
   background-image: 
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 215, 0, 0.01) 0px,
       transparent 1px,
-      transparent 2px,
-      rgba(255, 255, 255, 0.01) 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      transparent 1px,
-      transparent 2px,
-      rgba(255, 255, 255, 0.01) 3px
+      transparent 3px,
+      rgba(255, 215, 0, 0.008) 4px
     );
-  background-size: 3px 3px;
-  opacity: 0.6;
+  background-size: 4px 4px;
+  opacity: 0.4;
   z-index: 0;
   pointer-events: none;
-  animation: grain 0.1s steps(4) infinite;
 }
 
-@keyframes organicPulse {
+@keyframes ambientShift {
   0%, 100% {
-    transform: scale(1) rotate(0deg);
-    filter: blur(60px);
-  }
-  33% {
-    transform: scale(1.1) rotate(2deg);
-    filter: blur(65px);
-  }
-  66% {
-    transform: scale(0.95) rotate(-1deg);
-    filter: blur(55px);
-  }
-}
-
-@keyframes grain {
-  0%, 100% {
-    transform: translate(0, 0);
-  }
-  10% {
-    transform: translate(-2%, 1%);
-  }
-  20% {
-    transform: translate(1%, -1%);
-  }
-  30% {
-    transform: translate(-1%, 2%);
-  }
-  40% {
-    transform: translate(2%, 0%);
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
   }
   50% {
-    transform: translate(0%, -2%);
-  }
-  60% {
-    transform: translate(-1%, 1%);
-  }
-  70% {
-    transform: translate(1%, 2%);
-  }
-  80% {
-    transform: translate(-2%, -1%);
-  }
-  90% {
-    transform: translate(2%, 1%);
+    transform: translate(5%, -3%) scale(1.05);
+    opacity: 0.8;
   }
 }
 
-/* Floating organic shapes */
+/* Editorial-style floating particles */
 .hero-shapes {
   position: absolute;
   width: 100%;
   height: 100%;
   overflow: hidden;
   z-index: 0;
-  opacity: 0.4;
+  pointer-events: none;
 }
 
 .hero-shape {
   position: absolute;
-  border: 1px solid rgba(255, 215, 0, 0.08);
-  animation: float 25s ease-in-out infinite;
-  filter: blur(1px);
+  width: 2px;
+  height: 2px;
+  background: #FFD700;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: floatParticle 15s ease-in-out infinite;
 }
 
 .hero-shape:nth-child(1) {
-  width: 320px;
-  height: 280px;
-  top: 8%;
-  left: 12%;
-  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+  top: 20%;
+  left: 15%;
   animation-delay: 0s;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 .hero-shape:nth-child(2) {
-  width: 240px;
-  height: 220px;
-  top: 58%;
-  right: 18%;
-  border-radius: 60% 40% 50% 50% / 40% 60% 50% 50%;
-  animation-delay: 8s;
+  top: 60%;
+  right: 20%;
+  animation-delay: 3s;
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
 .hero-shape:nth-child(3) {
-  width: 180px;
-  height: 160px;
-  bottom: 22%;
-  left: 25%;
-  border-radius: 50% 50% 45% 55% / 55% 45% 50% 50%;
-  animation-delay: 15s;
+  bottom: 30%;
+  left: 30%;
+  animation-delay: 6s;
+  width: 1.5px;
+  height: 1.5px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
 }
 
-@keyframes float {
+@keyframes floatParticle {
   0%, 100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-    opacity: 0.25;
-  }
-  25% {
-    transform: translate(35px, -25px) rotate(90deg) scale(1.05);
-    opacity: 0.35;
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
   }
   50% {
-    transform: translate(-15px, 30px) rotate(180deg) scale(0.95);
-    opacity: 0.3;
-  }
-  75% {
-    transform: translate(20px, -15px) rotate(270deg) scale(1.02);
-    opacity: 0.32;
+    transform: translate(30px, -40px) scale(1.2);
+    opacity: 0.7;
   }
 }
 
@@ -215,4 +181,521 @@ section[id] {
 .hero-content {
   position: relative;
   z-index: 1;
+}
+
+/* Editorial typography styles */
+.editorial-headline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.editorial-body {
+  font-family: 'Source Serif Pro', serif;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* Underline animation */
+.underline-animate {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-animate::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FFD700;
+  transition: width 0.4s ease;
+}
+
+.underline-animate:hover::after {
+  width: 100%;
+}
+
+/* Scroll reveal utility */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cursor following effect */
+.cursor-follow {
+  position: relative;
+  cursor: none;
+}
+
+.cursor-follow::before {
+  content: '';
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #FFD700;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-follow:hover::before {
+  opacity: 1;
+}
+
+/* Performance optimizations for GSAP animations */
+.services-grid > *,
+.portfolio-grid > *,
+.about-text,
+.about-stats {
+  will-change: transform, opacity;
+}
+
+/* Ensure section headers are visible by default - GSAP will animate them */
+.services-header,
+.portfolio-header,
+.about-header,
+.contact-form-container {
+  opacity: 1;
+}
+
+/* Ensure form inputs are visible by default */
+form input,
+form textarea,
+form button {
+  opacity: 1;
+}
+
+/* Ensure ComingSoon container is visible */
+#coming-soon .bg-bg-secondary {
+  opacity: 1;
+}
+
+/* Ensure header navigation is visible by default */
+header nav > * {
+  opacity: 1;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE FIXES
+   ============================================ */
+
+/* Base mobile styles - apply to all screens first */
+body {
+  font-size: 16px;
+}
+
+/* Hero section mobile fixes */
+@media (max-width: 640px) {
+  .hero-background {
+    min-height: 100vh;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content {
+    padding: 0 1rem;
+  }
+
+  .editorial-headline {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Hero title specific mobile sizing */
+  .hero-background h1 {
+    font-size: 2.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .hero-background h1 span {
+    display: inline-block;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-background p {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 2rem !important;
+    padding: 0 0.5rem;
+  }
+
+  /* Hero buttons mobile */
+  .hero-background .flex.flex-col {
+    gap: 1rem !important;
+  }
+
+  .hero-background button {
+    width: 100%;
+    padding: 1rem 1.5rem !important;
+    font-size: 1rem !important;
+  }
+
+  /* Trust signals mobile */
+  .hero-background .flex.flex-wrap {
+    flex-direction: column;
+    gap: 0.75rem !important;
+    margin-top: 2rem !important;
+    font-size: 0.875rem;
+  }
+
+  /* Newest launch badge mobile */
+  .hero-background .mt-12 {
+    margin-top: 2rem !important;
+  }
+
+  .hero-background .mt-12 a {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1rem !important;
+    font-size: 0.875rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-background h1 {
+    font-size: 3.5rem !important;
+  }
+
+  .hero-background p {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Section spacing mobile */
+@media (max-width: 640px) {
+  section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .py-32 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* Problem/Solution section mobile */
+  .problem-solution .grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  .problem-solution h2 {
+    font-size: 2.25rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .problem-solution p {
+    font-size: 1rem !important;
+    line-height: 1.7 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Product showcase mobile */
+  .product-showcase .grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .product-showcase h2 {
+    font-size: 2.25rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .product-showcase .text-center {
+    margin-bottom: 2rem !important;
+  }
+
+  .showcase-item {
+    padding: 1.5rem !important;
+  }
+
+  .showcase-item h3 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Services section mobile */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .services-grid h2 {
+    font-size: 2.25rem !important;
+  }
+
+  /* Portfolio section mobile */
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .portfolio-grid h2 {
+    font-size: 2.25rem !important;
+  }
+
+  /* Technical differentiators mobile */
+  .technical-differentiators .grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .technical-differentiators h2 {
+    font-size: 2.25rem !important;
+  }
+
+  .tech-item {
+    padding: 1.5rem !important;
+  }
+
+  /* Conversion section mobile */
+  .conversion-section .bg-bg-secondary {
+    padding: 2rem !important;
+  }
+
+  .conversion-section h2 {
+    font-size: 2rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .conversion-section p {
+    font-size: 1rem !important;
+  }
+}
+
+/* Text center sections mobile */
+@media (max-width: 640px) {
+  .text-center h2 {
+    font-size: 2.25rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .text-center p {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .text-center .text-xl {
+    font-size: 1rem !important;
+  }
+
+  .text-center .text-2xl {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Header mobile improvements */
+@media (max-width: 768px) {
+  header nav {
+    padding: 1rem !important;
+  }
+
+  header .text-2xl {
+    font-size: 1.25rem !important;
+  }
+
+  #mobile-menu {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+
+  #mobile-menu .space-y-4 > * {
+    padding: 0.75rem 0;
+  }
+
+  #mobile-menu button {
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 0 !important;
+    font-size: 1rem;
+  }
+}
+
+/* Card components mobile */
+@media (max-width: 640px) {
+  /* ServiceCard mobile */
+  .bg-bg-secondary.border {
+    padding: 1.5rem !important;
+  }
+
+  .bg-bg-secondary.border h3 {
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .bg-bg-secondary.border p {
+    font-size: 0.9375rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .bg-bg-secondary.border ul {
+    gap: 0.75rem !important;
+  }
+
+  .bg-bg-secondary.border li {
+    font-size: 0.9375rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* PortfolioCard mobile */
+  .bg-bg-secondary.border .p-8 {
+    padding: 1.5rem !important;
+  }
+
+  .bg-bg-secondary.border .h-48 {
+    height: 12rem !important;
+  }
+
+  .bg-bg-secondary.border .border-l-4 {
+    padding-left: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .bg-bg-secondary.border .border-l-4 h3 {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+/* Form mobile improvements */
+@media (max-width: 640px) {
+  form input,
+  form textarea {
+    font-size: 1rem !important;
+    padding: 0.875rem 1rem !important;
+  }
+
+  form button {
+    width: 100% !important;
+    padding: 1rem 1.5rem !important;
+    font-size: 1rem !important;
+  }
+
+  form .space-y-6 > * {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Footer mobile */
+@media (max-width: 640px) {
+  footer .grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  footer {
+    padding: 2rem 1rem !important;
+  }
+}
+
+/* Touch target improvements */
+@media (max-width: 1024px) {
+  button,
+  a,
+  .magnetic-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Ensure buttons are easily tappable */
+  .magnetic-button {
+    touch-action: manipulation;
+  }
+}
+
+/* Prevent horizontal scroll */
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-4xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Ensure hero section doesn't overflow */
+  .hero-background {
+    overflow-x: hidden;
+  }
+
+  /* Fix any potential overflow in sections */
+  section {
+    overflow-x: hidden;
+  }
+}
+
+/* Improve text readability on mobile */
+@media (max-width: 640px) {
+  .editorial-body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .mono {
+    font-size: 0.875rem;
+  }
+}
+
+/* Section header spacing mobile */
+@media (max-width: 640px) {
+  .text-center.mb-20 {
+    margin-bottom: 2rem !important;
+  }
+
+  .text-center .mb-6 {
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* Max width containers mobile padding */
+@media (max-width: 640px) {
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-4xl,
+  .max-w-2xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  .magnetic-button,
+  .services-grid > *,
+  .portfolio-grid > *,
+  .about-text,
+  .about-stats {
+    will-change: auto;
+  }
 }

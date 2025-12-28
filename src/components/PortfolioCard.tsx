@@ -18,9 +18,9 @@ export default function PortfolioCard({
   imageUrl,
 }: PortfolioCardProps) {
   return (
-    <div className="bg-bg-secondary border border-border rounded-lg overflow-hidden hover:scale-[1.01] hover:border-t-2 hover:border-t-gold transition-all duration-300 animate-on-scroll">
+    <div className="bg-bg-secondary border border-border overflow-hidden hover:scale-[1.02] hover:border-accent transition-all duration-300">
       {imageUrl && (
-        <div className="w-full h-40 bg-bg-primary overflow-hidden flex items-center justify-center p-6">
+        <div className="w-full h-40 sm:h-48 bg-bg-primary overflow-hidden flex items-center justify-center p-4 sm:p-6">
           <img
             src={imageUrl}
             alt={name}
@@ -28,15 +28,15 @@ export default function PortfolioCard({
           />
         </div>
       )}
-      <div className="p-8">
-        <div className="border-l-2 border-gold pl-4 mb-6">
-          <h3 className="text-2xl font-semibold text-text-primary mb-2">
+      <div className="p-6 sm:p-8">
+        <div className="border-l-4 border-accent pl-3 sm:pl-4 mb-4 sm:mb-6">
+          <h3 className="text-xl sm:text-2xl font-semibold text-text-primary mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             {websiteUrl ? (
               <a
                 href={websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gold transition-colors"
+                className="hover:text-accent transition-colors underline-animate"
               >
                 {name}
               </a>
@@ -44,26 +44,26 @@ export default function PortfolioCard({
               name
             )}
           </h3>
-          <p className="text-gold text-sm font-medium">{tagline}</p>
+          <p className="text-accent text-xs sm:text-sm font-medium mono uppercase tracking-wider">{tagline}</p>
         </div>
-        <p className="text-text-muted mb-6 leading-relaxed">{description}</p>
-        <ul className="space-y-2 mb-6">
+        <p className="text-sm sm:text-base text-text-muted mb-4 sm:mb-6 leading-relaxed editorial-body">{description}</p>
+        <ul className="space-y-2 mb-4 sm:mb-6">
           {keyPoints.map((point, index) => (
-            <li key={index} className="text-text-muted flex items-start">
-              <span className="text-gold mr-2">•</span>
+            <li key={index} className="text-sm sm:text-base text-text-muted flex items-start editorial-body">
+              <span className="text-accent mr-2 sm:mr-3 flex-shrink-0">→</span>
               <span>{point}</span>
             </li>
           ))}
         </ul>
         {techStack && (
-          <p className="text-text-muted text-sm font-mono mb-4">{techStack}</p>
+          <p className="text-text-muted text-xs sm:text-sm mono mb-3 sm:mb-4">{techStack}</p>
         )}
         {websiteUrl && (
           <a
             href={websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gold hover:text-gold-hover text-sm font-medium underline inline-flex items-center gap-1"
+            className="text-accent hover:text-accent-hover text-xs sm:text-sm font-medium underline-animate inline-flex items-center gap-1"
           >
             Visit website →
           </a>
