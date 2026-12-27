@@ -1,8 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
+
+import { handleSectionLink } from '../hooks/useSectionHash'
 
 export default function Header() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const isHome = pathname === '/'
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => setMenuOpen(false), [pathname])
+
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -22,7 +30,8 @@ export default function Header() {
 
     const navChildren = Array.from(navRef.current.children) as HTMLElement[]
     if (navChildren.length > 0) {
-      gsap.fromTo(navChildren,
+      gsap.fromTo(
+        navChildren,
         { opacity: 0, y: -20 },
         {
           opacity: 1,
@@ -37,186 +46,166 @@ export default function Header() {
     }
   }, [])
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      const headerOffset = 80
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
-    }
-  }
-
+  const fontFamily =
+    "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+  const navLink =
+    'text-sm font-medium text-zinc-600 underline-offset-4 transition-colors hover:text-zinc-900 hover:underline'
+  const brandLink =
+    'flex items-center gap-2.5 rounded-lg outline-offset-4 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600'
+  const brand = (
+    <>
+      <img
+        src="/lukre_logo.png"
+        alt=""
+        className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+        width={40}
+        height={40}
+      />
+      <span className="flex flex-col leading-tight">
+        <span className="text-sm font-semibold tracking-tight text-zinc-900 sm:text-base">
+          Lumina <span className="font-normal text-zinc-500">Kreasi</span>
+        </span>
+        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400">Technology</span>
+      </span>
+    </>
+  )
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-bg-primary/95 backdrop-blur-sm border-b border-border'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-zinc-200/80 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-white/70 backdrop-blur-sm'}`}
     >
-      <nav ref={navRef} className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-        <Link
-          to="/"
-          className="text-lg sm:text-xl md:text-2xl font-bold cursor-pointer"
-          style={{ fontFamily: 'Playfair Display, serif' }}
-        >
-          <span className="text-accent">Lumina Kreasi</span>{' '}
-          <span className="text-text-primary hidden sm:inline">Technology</span>
-          <span className="text-text-primary sm:hidden">Tech</span>
-        </Link>
-
-        <div className="hidden md:flex items-center gap-8">
-          <Link
-            to="/"
-            className="text-text-primary hover:text-accent transition-colors underline-animate"
+      <nav
+        ref={navRef}
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4"
+        style={{ fontFamily }}
+      >
+        {isHome ? (
+          <a
+            href="#home"
+            onClick={(event) => handleSectionLink(event, 'home')}
+            className={brandLink}
+            aria-label="Lumina Kreasi Technology — home"
           >
-            Home
+            {brand}
+          </a>
+        ) : (
+          <Link to="/" className={brandLink} aria-label="Lumina Kreasi Technology — home">
+            {brand}
           </Link>
-          <button
-            onClick={() => scrollToSection('services')}
-            className="text-text-primary hover:text-accent transition-colors underline-animate"
-          >
-            Services
-          </button>
-          <button
-            onClick={() => scrollToSection('portfolio')}
-            className="text-text-primary hover:text-accent transition-colors underline-animate"
-          >
-            Portfolio
-          </button>
-          <Link
-            to="/bawain"
-            className="text-text-primary hover:text-accent transition-colors underline-animate relative"
-          >
-            <span className="text-accent">✦</span> Bawain
-          </Link>
-          <button
-            onClick={() => scrollToSection('about')}
-            className="text-text-primary hover:text-accent transition-colors underline-animate"
-          >
-            About
-          </button>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="text-text-primary hover:text-accent transition-colors underline-animate"
-          >
-            Contact
-          </button>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="px-6 py-2 bg-accent hover:bg-accent-hover text-bg-primary font-semibold transition-all duration-300 magnetic-button"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Book a Call
-          </button>
+        )}
+        <div className="hidden items-center gap-6 sm:flex">
+          {isHome ? (
+            <>
+              <a
+                href="#services"
+                onClick={(event) => handleSectionLink(event, 'services')}
+                className={navLink}
+              >
+                Services
+              </a>
+              <a
+                href="#portfolio"
+                onClick={(event) => handleSectionLink(event, 'portfolio')}
+                className={navLink}
+              >
+                Portfolio
+              </a>
+            </>
+          ) : null}
+          {isHome ? (
+            <a
+              href="#contact"
+              onClick={(event) => handleSectionLink(event, 'contact')}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            >
+              Contact
+            </a>
+          ) : (
+            <Link
+              to="/"
+              hash="contact"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            >
+              Contact
+            </Link>
+          )}
         </div>
-
-        {/* Mobile menu button */}
         <button
-          className="md:hidden text-text-primary p-2 -mr-2"
-          onClick={() => {
-            // Simple mobile menu - could be enhanced
-            const menu = document.getElementById('mobile-menu')
-            if (menu) {
-              menu.classList.toggle('hidden')
-            }
-          }}
+          type="button"
+          className="rounded-lg p-2 text-zinc-700 sm:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
-            />
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {menuOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
           </svg>
         </button>
       </nav>
-
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        className="md:hidden hidden bg-bg-primary/98 backdrop-blur-sm border-t border-border fixed top-[65px] sm:top-[73px] left-0 right-0 z-40 max-h-[calc(100vh-65px)] sm:max-h-[calc(100vh-73px)] overflow-y-auto shadow-lg"
-      >
-        <div className="flex flex-col px-4 sm:px-6 py-4 space-y-3">
-          <Link
-            to="/"
-            onClick={() => {
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate"
-          >
-            Home
-          </Link>
-          <button
-            onClick={() => {
-              scrollToSection('services')
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate"
-          >
-            Services
-          </button>
-          <button
-            onClick={() => {
-              scrollToSection('portfolio')
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate"
-          >
-            Portfolio
-          </button>
-          <Link
-            to="/bawain"
-            onClick={() => {
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate relative"
-          >
-            <span className="text-accent">✦</span> Bawain
-          </Link>
-          <button
-            onClick={() => {
-              scrollToSection('about')
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate"
-          >
-            About
-          </button>
-          <button
-            onClick={() => {
-              scrollToSection('contact')
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="text-text-primary hover:text-accent transition-colors text-left underline-animate"
-          >
-            Contact
-          </button>
-          <button
-            onClick={() => {
-              scrollToSection('contact')
-              document.getElementById('mobile-menu')?.classList.add('hidden')
-            }}
-            className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary font-semibold transition-all duration-300 text-center mt-2"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Book a Call
-          </button>
+      {menuOpen && (
+        <div className="border-t border-zinc-200 bg-white px-4 py-4 sm:hidden" style={{ fontFamily }}>
+          <div className="flex flex-col gap-3">
+            {isHome ? (
+              <>
+                <a
+                  href="#services"
+                  onClick={(event) => {
+                    handleSectionLink(event, 'services')
+                    setMenuOpen(false)
+                  }}
+                  className={navLink}
+                >
+                  Services
+                </a>
+                <a
+                  href="#portfolio"
+                  onClick={(event) => {
+                    handleSectionLink(event, 'portfolio')
+                    setMenuOpen(false)
+                  }}
+                  className={navLink}
+                >
+                  Portfolio
+                </a>
+              </>
+            ) : (
+              <Link to="/" className={navLink} onClick={() => setMenuOpen(false)}>
+                Home
+              </Link>
+            )}
+            {isHome ? (
+              <a
+                href="#contact"
+                onClick={(event) => {
+                  handleSectionLink(event, 'contact')
+                  setMenuOpen(false)
+                }}
+                className="rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+              >
+                Contact
+              </a>
+            ) : (
+              <Link
+                to="/"
+                hash="contact"
+                className="rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact
+              </Link>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }

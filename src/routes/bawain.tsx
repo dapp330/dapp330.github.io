@@ -19,7 +19,7 @@ export const Route = createFileRoute('/bawain')({
 
 function BawainPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-zinc-50 pt-20">
       <BawainSection />
       <Footer />
     </div>

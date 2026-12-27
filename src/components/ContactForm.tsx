@@ -1,154 +1,127 @@
-import { useState, useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
+import { useState } from 'react'
+import { container, Eyebrow } from './HomeLayout'
+import { WhatsAppIcon } from './WhatsAppIcon'
+import { HiOutlineSupport } from 'react-icons/hi'
 
 export default function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null)
-  const [formData, setFormData] = useState({
+  const [form, setForm] = useState({
     name: '',
     email: '',
     company: '',
     details: '',
   })
-
-  useEffect(() => {
-    if (!formRef.current) return
-    if (typeof window === 'undefined') return
-
-    const inputs = Array.from(formRef.current.querySelectorAll('input, textarea, button'))
-    
-    // Staggered entrance animation
-    gsap.fromTo(inputs,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'power2.out',
-        delay: 0.2,
-        immediateRender: false,
-      }
-    )
-
-    // Focus animations
-    inputs.forEach((input) => {
-      const handleFocus = () => {
-        gsap.to(input, {
-          scale: 1.02,
-          boxShadow: '0 0 20px rgba(255, 215, 0, 0.3)',
-          duration: 0.3,
-          ease: 'power2.out',
-        })
-      }
-
-      const handleBlur = () => {
-        gsap.to(input, {
-          scale: 1,
-          boxShadow: '0 0 0px rgba(255, 215, 0, 0)',
-          duration: 0.3,
-          ease: 'power2.out',
-        })
-      }
-
-      input.addEventListener('focus', handleFocus)
-      input.addEventListener('blur', handleBlur)
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm({
+      ...form,
+      [event.target.name]: event.target.value,
     })
-
-    // Cleanup function
-    return () => {
-      inputs.forEach((input) => {
-        input.removeEventListener('focus', () => {})
-        input.removeEventListener('blur', () => {})
-      })
-    }
-  }, [])
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    
-    // Format the message
+  }
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
     const message = `Hello! I'm interested in your services.
 
-*Name:* ${formData.name}
-*Email:* ${formData.email}
-*Company:* ${formData.company}
+*Name:* ${form.name}
+*Email:* ${form.email}
+*Company:* ${form.company}
 
 *Project Details:*
-${formData.details}`
-
-    // Phone number (with country code)
-    const phoneNumber = '+6282127666573'
-    
-    // Construct WhatsApp URL
-    const whatsappUrl = `https://api.whatsapp.com/send/?phone=${encodeURIComponent(phoneNumber)}&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`
-    
-    // Open WhatsApp in a new window
-    window.open(whatsappUrl, '_blank')
+${form.details}`
+    const url = `https://api.whatsapp.com/send/?phone=${encodeURIComponent('+6282127666573')}&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`
+    window.open(url, '_blank')
   }
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
-
+  const fieldClass =
+    'w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10'
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-      <div>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          className="w-full px-4 py-3 sm:py-3.5 bg-bg-primary border border-border text-text-primary placeholder-text-muted focus:outline-none focus:border-accent transition-colors editorial-body text-base"
-        />
+    <section id="contact" className="bg-zinc-50 py-20 sm:py-28">
+      <div className={container}>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <Eyebrow>Get started</Eyebrow>
+            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+              Tell us about your project
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-600">
+              We typically reply within one business day with practical next steps, scope questions, timeline
+              ballpark, or a short discovery call.
+            </p>
+            <div className="mt-8 space-y-4">
+              <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <HiOutlineSupport className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="font-semibold text-zinc-900">Email</div>
+                  <a href="mailto:hello@lukretech.com" className="text-sm text-blue-600 hover:underline">
+                    hello@lukretech.com
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                  <WhatsAppIcon />
+                </div>
+                <div>
+                  <div className="font-semibold text-zinc-900">WhatsApp</div>
+                  <a
+                    href="https://api.whatsapp.com/send/?phone=%2B6282127666573"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm text-blue-600 hover:underline"
+                  >
+                    +62 821-2766-6573
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div data-reveal className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                value={form.name}
+                onChange={handleChange}
+                required
+                className={fieldClass}
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Work email"
+                value={form.email}
+                onChange={handleChange}
+                required
+                className={fieldClass}
+              />
+              <input
+                type="text"
+                name="company"
+                placeholder="Company"
+                value={form.company}
+                onChange={handleChange}
+                required
+                className={fieldClass}
+              />
+              <textarea
+                name="details"
+                placeholder="What are you building? Timeline, stack, team size..."
+                value={form.details}
+                onChange={handleChange}
+                required
+                rows={5}
+                className={`${fieldClass} resize-none`}
+              />
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-blue-700"
+              >
+                Send via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
-      <div>
-        <input
-          type="email"
-          name="email"
-          placeholder="Work email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          className="w-full px-4 py-3 sm:py-3.5 bg-bg-primary border border-border text-text-primary placeholder-text-muted focus:outline-none focus:border-accent transition-colors editorial-body text-base"
-        />
-      </div>
-      <div>
-        <input
-          type="text"
-          name="company"
-          placeholder="Company"
-          value={formData.company}
-          onChange={handleChange}
-          required
-          className="w-full px-4 py-3 sm:py-3.5 bg-bg-primary border border-border text-text-primary placeholder-text-muted focus:outline-none focus:border-accent transition-colors editorial-body text-base"
-        />
-      </div>
-      <div>
-        <textarea
-          name="details"
-          placeholder="Project details"
-          value={formData.details}
-          onChange={handleChange}
-          required
-          rows={5}
-          className="w-full px-4 py-3 sm:py-3.5 bg-bg-primary border border-border text-text-primary placeholder-text-muted focus:outline-none focus:border-accent transition-colors resize-none editorial-body text-base"
-        />
-      </div>
-      <button
-        type="submit"
-        className="w-full px-6 sm:px-8 py-3 sm:py-3.5 bg-accent hover:bg-accent-hover text-bg-primary font-semibold transition-all duration-300 magnetic-button text-base sm:text-lg"
-        style={{ fontFamily: 'Playfair Display, serif' }}
-      >
-        Send message
-      </button>
-    </form>
+    </section>
   )
 }
-

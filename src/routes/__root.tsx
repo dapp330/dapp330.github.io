@@ -1,4 +1,4 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
 import React from 'react'
 import Header from '../components/Header'
 
@@ -26,22 +26,17 @@ export const Route = createRootRoute({
     ],
   }),
 
-  shellComponent: RootDocument,
+  component: RootLayout,
 })
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootLayout() {
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <Header />
-        {children}
-        {import.meta.env.DEV && <DevTools />}
-        <Scripts />
-      </body>
-    </html>
+    <>
+      <HeadContent />
+      <Header />
+      <Outlet />
+      {import.meta.env.DEV && <DevTools />}
+    </>
   )
 }
 

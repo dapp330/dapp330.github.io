@@ -21,9 +21,9 @@ if (getApps().length === 0) {
   app = getApps()[0]
 }
 
-// Initialize Analytics (only in browser)
+// Allow builds without Firebase environment variables to render without analytics.
 let analytics: Analytics | null = null
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && firebaseConfig.projectId && firebaseConfig.appId && firebaseConfig.apiKey) {
   analytics = getAnalytics(app)
 }
 

@@ -43,7 +43,7 @@ code, pre, .mono {
   overflow: hidden;
 }
 
-.magnetic-button::before {
+.magnetic-button::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -51,12 +51,12 @@ code, pre, .mono {
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: rgba(255, 215, 0, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   transform: translate(-50%, -50%);
   transition: width 0.6s, height 0.6s;
 }
 
-.magnetic-button:hover::before {
+.magnetic-button:hover::after {
   width: 300px;
   height: 300px;
 }
@@ -76,36 +76,29 @@ section[id] {
 .hero-background::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(ellipse 1200px 800px at 20% 40%, rgba(255, 215, 0, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 1000px 600px at 80% 60%, rgba(255, 215, 0, 0.05) 0%, transparent 65%),
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(1200px 800px at 20% 40%, #ffd7001f, transparent 70%),
+    radial-gradient(1000px 600px at 80% 60%, #ffd70014, transparent 65%),
+    radial-gradient(800px 500px, #ffd7000d, transparent 60%),
     #0a0a0f;
-  filter: blur(80px);
-  animation: ambientShift 20s ease-in-out infinite;
+  filter: blur(100px);
+  animation: ambientShift 25s ease-in-out infinite;
   z-index: 0;
 }
 
 .hero-background::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 215, 0, 0.01) 0px,
-      transparent 1px,
-      transparent 3px,
-      rgba(255, 215, 0, 0.008) 4px
-    );
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, #ffd70004 0, transparent 1px 3px, #ffd70003 4px),
+    repeating-linear-gradient(90deg, #ffd70004 0, transparent 1px 3px, #ffd70003 4px);
   background-size: 4px 4px;
-  opacity: 0.4;
+  opacity: 0.5;
   z-index: 0;
   pointer-events: none;
 }
@@ -197,6 +190,17 @@ section[id] {
   line-height: 1.8;
 }
 
+.service-card,
+.portfolio-card {
+  backdrop-filter: blur(10px);
+}
+
+.service-card:hover,
+.portfolio-card:hover {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px #ffd7001a;
+}
+
 /* Underline animation */
 .underline-animate {
   position: relative;
@@ -261,6 +265,36 @@ section[id] {
   will-change: transform, opacity;
 }
 
+.service-card,
+.portfolio-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+a,
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-background h1.editorial-headline {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #fff, #ffd700e6, #fff) 0 0/200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 8s infinite gradientShift;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}
+
 /* Ensure section headers are visible by default - GSAP will animate them */
 .services-header,
 .portfolio-header,
@@ -289,6 +323,68 @@ header nav > * {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+section::before {
+  content: '';
+  opacity: 0;
+  background: linear-gradient(90deg, #0000, #ffd7004d, #0000);
+  height: 1px;
+  transition: opacity 0.5s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+section:hover::before {
+  opacity: 1;
+}
+
+.showcase-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-item::before {
+  content: '';
+  opacity: 0;
+  background: radial-gradient(circle, #ffd7001a, #0000 70%);
+  width: 200%;
+  height: 200%;
+  transition: opacity 0.5s;
+  position: absolute;
+  top: -50%;
+  left: -50%;
+}
+
+.showcase-item:hover::before {
+  opacity: 1;
+}
+
+.tech-item {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.tech-item::after {
+  content: '';
+  background: linear-gradient(90deg, #0000, gold, #0000);
+  width: 0;
+  height: 2px;
+  transition: width 0.5s;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.tech-item:hover::after {
+  width: 100%;
 }
 
 /* ============================================
@@ -320,13 +416,20 @@ body {
 
   /* Hero title specific mobile sizing */
   .hero-background h1 {
+    line-height: 1.1 !important;
     font-size: 2.5rem !important;
     margin-bottom: 1.5rem !important;
   }
 
   .hero-background h1 span {
     display: inline-block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.1rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-background h1 br {
+    margin: 0 !important;
+    line-height: 0.5 !important;
   }
 
   .hero-background p {
